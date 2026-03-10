@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elysian Logic - Strategic Consulting & First Principles Innovation</title>
+  <meta name="description" content="Unlock exponential growth with Elysian Logic. We specialize in First Principles analysis, business model innovation, and market entry strategies.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --background-primary: #1a1a2e;
+      --background-secondary: #16213e;
+      --text-primary: #f8f9fa;
+      --text-secondary: #a0a4b8;
+      --accent-primary: #1ee0c6;
+      --accent-light: #78ecdd;
+      --accent-dark: #159d8a;
+      --border-color: #159d8a;
+      --border-radius-cards: 24px;
+      --border-radius-icons: 12px;
+      --border-radius-buttons: 999px;
+      --section-spacing: 96px 0;
+      --font-body: 'Libre Baskerville', serif;
+      --font-heading: 'Libre Baskerville', serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background-color: var(--background-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--accent-light);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: var(--section-spacing);
+      position: relative;
+    }
+
+    .header-nav {
+      background-color: var(--background-secondary);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .header-nav .logo {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-nav .logo svg {
+        margin-right: 10px;
+        fill: var(--accent-primary);
+    }
+
+    .header-nav .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header-nav .nav-links a {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .header-nav .nav-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .header-nav .cta-button {
+      background-color: var(--accent-primary);
+      color: var(--background-primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius-buttons);
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .header-nav .cta-button:hover {
+      background-color: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile navigation */
+    .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--accent-primary);
+        font-size: 2rem;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    @media (max-width: 768px) {
+        .header-nav .nav-links, .header-nav .cta-button {
+            display: none;
+            flex-basis: 100%;
+            text-align: center;
+        }
+        .header-nav .nav-links.active, .header-nav .cta-button.active {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .header-nav .nav-links.active a {
+            padding: 0.5rem 0;
+        }
+        .header-nav .nav-links.active .cta-button {
+            width: fit-content;
+            margin: 1rem auto;
+        }
+        .nav-toggle {
+            display: block;
+        }
+    }
+
+    .hero-section {
+      position: relative;
+      background-color: var(--background-primary); /* Fallback */
+      color: var(--text-primary);
+      text-align: center;
+      padding: 15vw 0; /* Responsive padding */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+      overflow: hidden;
+    }
+
+    .hero-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+      animation: zoomFade 20s infinite alternate; /* Gentle zoom and fade */
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(26,26,46,0.92), rgba(22,33,62,0.85)); /* From JSON */
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-content p {
+      font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap; /* Allow wrapping on small screens */
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .hero-ctas .button {
+      padding: 1rem 2.5rem;
+      border-radius: var(--border-radius-buttons);
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .hero-ctas .button-primary {
+      background-color: var(--accent-primary);
+      color: var(--background-primary);
+      border: 2px solid var(--accent-primary);
+    }
+
+    .hero-ctas .button-primary:hover {
+      background-color: var(--accent-light);
+      border-color: var(--accent-light);
+      transform: translateY(-3px);
+    }
+
+    .hero-ctas .button-secondary {
+      background-color: transparent;
+      color: var(--accent-primary);
+      border: 2px solid var(--accent-primary);
+    }
+
+    .hero-ctas .button-secondary:hover {
+      background-color: var(--accent-primary);
+      color: var(--background-primary);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 600px) {
+        .hero-ctas {
+            flex-direction: column;
+            align-items: center;
+        }
+        .hero-ctas .button {
+            width: 80%;
+        }
+    }
+
+    .content-split {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+        padding: var(--section-spacing);
+        background-color: var(--background-secondary);
+        border-bottom: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+    }
+
+    .content-split .container {
+        display: flex;
+        flex-direction: column; /* Mobile first: column */
+        align-items: center;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    @media (min-width: 992px) {
+        .content-split .container {
+            flex-direction: row; /* Desktop: row */
+            text-align: left;
+            justify-content: space-between;
+        }
+        .content-split .text-content, .content-split .media-content {
+            flex: 1;
+            max-width: 48%; /* Adjust for spacing */
+        }
+    }
+
+    .content-split h2 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        color: var(--accent-primary);
+        word-wrap: break-word; /* Ensure long words break */
+    }
+
+    .content-split p {
+        font-size: 1.15rem;
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+    }
+
+    .content-split .media-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--border-radius-cards);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        transition: transform 0.4s ease-in-out;
+    }
+
+    .content-split .media-content img:hover {
+        transform: scale(1.02);
+    }
+
+    .grid-3-column {
+      background-color: var(--background-primary);
+      padding: var(--section-spacing);
+      text-align: center;
+    }
+
+    .grid-3-column h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .grid-3-column .subheading {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--text-secondary);
+      margin-bottom: 4rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card-item {
+      background-color: var(--background-secondary);
+      padding: 2rem;
+      border-radius: var(--border-radius-cards);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-item:hover {
+      background-color: #1b284d; /* Slightly lighter for hover */
+      border-color: var(--accent-light);
+      transform: translateY(-5px);
+    }
+
+    .card-item .icon {
+        width: 96px; /* Adjusted icon size to be slightly smaller than specified 128 to match overall aesthetic */
+        height: 96px;
+        margin-bottom: 1.5rem;
+        background-color: var(--background-primary);
+        border-radius: var(--border-radius-icons);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card-item .icon img {
+        width: 75%; /* Make image fill icon container */
+        height: 75%;
+        object-fit: contain;
+    }
+
+    .card-item h3 {
+      font-size: 1.6rem;
+      color: var(--accent-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-item p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .timeline-section {
+        background-color: var(--background-secondary);
+        padding: var(--section-spacing);
+        text-align: center;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .timeline-section h2 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        color: var(--text-primary);
+        margin-bottom: 4rem;
+        position: relative;
+    }
+
+    .timeline-section h2::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 3px;
+        background-color: var(--accent-primary);
+        margin: 1rem auto 0;
+    }
+
+    .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    /* Vertical line for timeline */
+    .timeline::before {
+        content: '';
+        position: absolute;
+        width: 3px;
+        background-color: var(--accent-dark);
+        top: 0;
+        bottom: 0;
+        left: 50%; /* Center the line */
+        transform: translateX(-50%);
+        z-index: 0;
+    }
+
+    /* Adjust for mobile - line on the left */
+    @media (max-width: 768px) {
+        .timeline::before {
+            left: 15px; /* Move to the left edge */
+            transform: none;
+        }
+    }
+
+    .timeline-item {
+        margin-bottom: 3rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Circle markers */
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: var(--accent-primary);
+        border: 4px solid var(--background-secondary); /* Matches item background or primary for contrast */
+        z-index: 1;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 50%; /* Center vertically with text block */
+        margin-top: -10px; /* Half of height/width for exact centering */
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .timeline-item div {
+        background-color: var(--background-primary);
+        padding: 1.5rem;
+        border-radius: var(--border-radius-cards);
+        flex: 1;
+        border: 1px solid var(--border-color);
+        text-align: left; /* Default text alignment */
+        transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .timeline-item:hover div {
+        background-color: #1f2a51; /* Slightly lighter for hover */
+        border-color: var(--accent-light);
+        transform: translateY(-3px);
+    }
+
+    .timeline-item:hover::before {
+        background-color: var(--accent-light);
+        border-color: #1f2a51;
+    }
+
+    .timeline-item .phase-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .timeline-item h3 {
+        font-size: 1.8rem;
+        color: var(--accent-primary);
+        margin-bottom: 0.75rem;
+    }
+
+    .timeline-item p {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+    }
+
+
+    /* Layout for desktop timeline */
+    @media (min-width: 769px) {
+        .timeline-item {
+            justify-content: space-between;
+        }
+        .timeline-item:nth-child(odd) { /* Left aligned items */
+            padding-right: calc(50% + 2rem); /* Space for the line and right content */
+        }
+        .timeline-item:nth-child(even) { /* Right aligned items */
+            padding-left: calc(50% + 2rem); /* Space for the line and left content */
+            flex-direction: row-reverse; /* Reverses content order for right alignment */
+        }
+        .timeline-item:nth-child(odd) div {
+            text-align: right;
+        }
+        .timeline-item:nth-child(even) div {
+            text-align: left;
+        }
+    }
+
+    /* Mobile adjustments for timeline */
+    @media (max-width: 768px) {
+        .timeline-item {
+            padding-left: 50px; /* Space for the line and circle */
+            justify-content: flex-start; /* Align content to start */
+        }
+        .timeline-item::before {
+            left: 15px; /* Align with the line */
+        }
+        .timeline-item div {
+            width: 100%; /* Full width */
+            text-align: left;
+        }
+    }
+
+    .impact-section {
+      background-color: var(--background-primary);
+      padding: var(--section-spacing);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .impact-section .quote-box {
+      background-color: var(--background-secondary);
+      border-radius: var(--border-radius-cards);
+      padding: 3rem;
+      border: 1px solid var(--border-color);
+      max-width: 900px;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .impact-section blockquote {
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin: 0 0 1.5rem;
+      position: relative;
+    }
+
+    .impact-section blockquote::before {
+        content: "“";
+        font-size: 5rem;
+        line-height: 1;
+        color: var(--accent-dark);
+        position: absolute;
+        top: -20px;
+        left: -30px;
+        opacity: 0.6;
+        z-index: 0;
+    }
+
+    .impact-section .author-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .impact-section .author-image {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 4px solid var(--accent-primary);
+      transition: transform 0.4s ease;
+    }
+
+    .impact-section .author-image:hover {
+        transform: scale(1.05); /* Gentle zoom on hover */
+    }
+
+    .impact-section .author-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin: 0;
+    }
+
+    .impact-section .author-title {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .contact-section {
+        background-color: var(--background-secondary);
+        padding: var(--section-spacing);
+        color: var(--text-primary);
+        border-top: 1px solid var(--border-color);
+    }
+
+    .contact-section .container {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    @media (min-width: 992px) {
+        .contact-section .container {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+        .contact-section .contact-form,
+        .contact-section .contact-details {
+            flex: 1;
+            max-width: 48%; /* Adjust for spacing */
+        }
+    }
+
+    .contact-section h2 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+    }
+
+    .contact-section .subheading {
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        color: var(--text-secondary);
+        margin-bottom: 2.5rem;
+    }
+
+    .contact-form form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        background-color: var(--background-primary);
+        padding: 2.5rem;
+        border-radius: var(--border-radius-cards);
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--border-color);
+        border-radius: 8px; /* Slightly smaller radius for inputs */
+        background-color: var(--background-secondary);
+        color: var(--text-primary);
+        font-size: 1rem;
+        width: 100%;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder,
+    .contact-form select {
+        color: var(--text-secondary);
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+        border-color: var(--accent-primary);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(30, 224, 198, 0.3);
+    }
+
+    .contact-form textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .contact-form button {
+        background-color: var(--accent-primary);
+        color: var(--background-primary);
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: var(--border-radius-buttons);
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        align-self: flex-start; /* Aligns button to the left */
+    }
+
+    .contact-form button:hover {
+        background-color: var(--accent-light);
+        transform: translateY(-2px);
+    }
+
+    .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+        margin-top: 2rem; /* Spacing for mobile */
+    }
+
+    @media (min-width: 992px) {
+        .contact-details {
+            text-align: left;
+            margin-top: 0;
+        }
+    }
+
+
+    .contact-details h3 {
+        font-size: 2rem;
+        color: var(--accent-primary);
+        margin-bottom: 1rem;
+    }
+
+    .contact-details p {
+        font-size: 1.15rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-details a {
+        color: var(--accent-light);
+    }
+
+    .contact-details a:hover {
+        text-decoration: underline;
+    }
+
+    .contact-map {
+        margin-top: 2rem;
+        border-radius: var(--border-radius-cards);
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-map iframe {
+        width: 100%;
+        height: 350px;
+        border: none;
+        display: block;
+    }
+
+    .footer {
+      background-color: #212529; /* Dark background from example */
+      color: #ffffff; /* Light text from example */
+      padding: 4rem 0 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .footer .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer .brand-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 1rem;
+    }
+
+    .footer .copyright {
+      color: #cccccc;
+      max-width: 800px;
+      margin-bottom: 1rem;
+    }
+
+    .footer .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .footer .footer-links a {
+      color: #ffffff;
+      transition: color 0.3s ease;
+    }
+
+    .footer .footer-links a:hover {
+      color: var(--accent-light);
+    }
+
+    /* Accessibility for reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .hero-background {
+            animation: none;
+        }
+        .hero-ctas .button:hover,
+        .card-item:hover,
+        .content-split .media-content img:hover,
+        .contact-form button:hover,
+        .impact-section .author-image:hover,
+        .timeline-item:hover div,
+        .timeline-item:hover::before {
+            transform: none;
+        }
+    }
+
+    @keyframes zoomFade {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.9; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Cookie Consent */
+    #cookieConsent {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--background-secondary);
+        color: var(--text-primary);
+        padding: 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4);
+        z-index: 10000;
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    #cookieConsent p {
+        margin: 0;
+        line-height: 1.4;
+        max-width: 800px;
+        color: var(--text-secondary);
+    }
+
+    #cookieConsent button {
+        background-color: var(--accent-primary);
+        color: var(--background-primary);
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: var(--border-radius-buttons);
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    #cookieConsent button:hover {
+        background-color: var(--accent-light);
+        transform: translateY(-2px);
+    }
+
+    @media (min-width: 768px) {
+        #cookieConsent {
+            flex-direction: row;
+            justify-content: center;
+            padding: 1rem 2rem;
+        }
+        #cookieConsent p {
+            margin-right: 1.5rem;
+            text-align: left;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header class="header-nav">
+    <div class="container">
+      <a href="#" class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 22H22L12 2ZM12 5.23L19.28 20H4.72L12 5.23ZM11 10V16H13V10H11ZM11 18V20H13V18H11Z" fill="var(--accent-primary)"/>
+        </svg>
+        Elysian Logic
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#methodology">Methodology</a></li>
+          <li><a href="#impact">Client Impact</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="cta-button">Engage Us</a>
+    </div>
+  </header>
+<main>
+<style>
+  #privacy-policy-section {
+    padding-top: 7rem;
+  }
+</style>
+<section id="privacy-policy-section">
+    <h2 style="font-size: 2.25rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center;">Privacy Policy</h2>
+
+    <p style="font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.6;">At Elysian Logic, we are committed to protecting the privacy and security of your personal information. This Privacy Policy describes how we collect, use, and share information when you visit our site or engage with our strategic consulting services, including First Principles analysis, business model innovation, market entry strategies, organizational design, and executive coaching.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem;">1. Information We Collect</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem; line-height: 1.6;">We collect various types of information in connection with the services we provide:</p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>Personal Information You Provide:</strong> This includes information you voluntarily provide when you express an interest in obtaining information about us or our services, when you participate in activities on our site, or otherwise when you contact us. The personal information we collect depends on the context of your interactions with us and our site, the choices you make, and the products and features you use. It may include your name, company name, email address, phone number, and any other information you choose to provide in communications or inquiries.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>Usage Data:</strong> We automatically collect certain information when you visit, use, or navigate our site. This information does not reveal your specific identity (like your name or contact information) but may include device and usage information, such as your IP address, browser and device characteristics, operating system, language preferences, referring URLs, device name, country, location, information about how and when you use our site, and other technical information. This information is primarily needed to maintain the security and operation of our site, and for our internal analytics and reporting purposes.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>Information from Third Parties:</strong> In some instances, we may receive personal information about you from third parties, such as business partners, public databases, and social media platforms.</li>
+    </ul>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem;">2. How We Use Your Information</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem; line-height: 1.6;">We use personal information collected via our site for a variety of business purposes described below. We process your personal information for these purposes in reliance on our legitimate business interests, in order to enter into or perform a contract with you, with your consent, and/or for compliance with our legal obligations.</p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>To Deliver and Improve Our Services:</strong> To provide and operate our strategic consulting services and to develop new services.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>To Respond to Inquiries and Offer Support:</strong> To respond to your inquiries and offer effective customer support.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>To Send Administrative Information:</strong> We may use your personal information to send you product, service, and new feature information and/or information about changes to our terms, conditions, and policies.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>For Marketing and Promotional Communications:</strong> We may use the personal information you send to us for our marketing purposes. You can opt-out of our marketing emails at any time.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>To Request Feedback:</strong> We may use your information to request feedback and to contact you about your use of our site.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>To Protect Our Site:</strong> We may use your information as part of our efforts to keep our site safe and secure (for example, for fraud monitoring and prevention).</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>To Enforce Our Terms, Conditions, and Policies:</strong> To enforce our terms, conditions, and policies for business purposes, to comply with legal and regulatory requirements.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>To Respond to Legal Requests and Prevent Harm:</strong> If we receive a subpoena or other legal request, we may need to inspect the data we hold to determine how to respond.</li>
+    </ul>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem;">3. Sharing Your Information</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem; line-height: 1.6;">We only share your information with your consent, to comply with laws, to provide you with services, to protect your rights, or to fulfill business obligations.</p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>Vendors, Consultants, and Other Third-Party Service Providers:</strong> We may share your data with third-party vendors, service providers, contractors, or agents who perform services for us or on our behalf and require access to such information to do that work. Examples include: data analysis, email delivery, hosting services, customer service, and marketing efforts.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>Business Transfers:</strong> We may share or transfer your information in connection with, or during negotiations of, any merger, sale of company assets, financing, or acquisition of all or a portion of our business to another company.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>Legal Obligations:</strong> We may disclose your information where we are legally required to do so in order to comply with applicable law, governmental requests, a judicial proceeding, court order, or legal process, such as in response to a court order or a subpoena (including in response to public authorities to meet national security or law enforcement requirements).</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;"><strong>Vital Interests and Legal Rights:</strong> We may disclose your information where we believe it is necessary to investigate, prevent, or take action regarding potential violations of our policies, suspected fraud, situations involving potential threats to the safety of any person and illegal activities, or as evidence in litigation in which we are involved.</li>
+    </ul>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem;">4. Cookies and Other Tracking Technologies</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem; line-height: 1.6;">We may use cookies and similar tracking technologies (like web beacons and pixels) to access or store information. Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Policy, available on request.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem;">5. Data Retention</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem; line-height: 1.6;">We will only keep your personal information for as long as it is necessary for the purposes set out in this Privacy Policy, unless a longer retention period is required or permitted by law (such as tax, accounting, or other legal requirements). When we have no ongoing legitimate business need to process your personal information, we will either delete or anonymize it, or, if this is not possible (for example, because your personal information has been stored in backup archives), then we will securely store your personal information and isolate it from any further processing until deletion is possible.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem;">6. Your Privacy Rights</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem; line-height: 1.6;">In some regions (like the European Economic Area and the UK), you have certain rights under applicable data protection laws. These may include the right to:</p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;">Request access to and obtain a copy of your personal data.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;">Request rectification or erasure of your personal data.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;">Restrict the processing of your personal data.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;">Object to the processing of your personal data.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;">Data portability.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem; line-height: 1.6;">Withdraw your consent at any time where we are relying on your consent to process your personal data.</li>
+    </ul>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.6;">To make such a request, please contact us using the contact details provided below. We will consider and act upon any request in accordance with applicable data protection laws.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem;">7. Transfers Outside Your Region</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.6;">Our operations are primarily based in the United States. If you are accessing our site from outside the USA, please be aware that your information may be transferred to, stored, and processed by us in our facilities and by those third parties with whom we may share your personal information, in the United States and other countries. These countries may not have data protection laws as comprehensive as those in your country. However, we will take all necessary measures to protect your personal information in accordance with this privacy policy and applicable law.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem;">8. Updates to This Policy</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.6;">We may update this Privacy Policy from time to time. The updated version will be indicated by an updated "Revised" date and the updated version will be effective as soon as it is accessible. We encourage you to review this Privacy Policy frequently to be informed of how we are protecting your information.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem;">9. Contact Us</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem; line-height: 1.6;">If you have questions or comments about this policy, you may contact us at:</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.6;">Elysian Logic</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.6;">Saint Anne Avenue</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.6;">New York, New York, 11377</p>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.6;">USA</p>
+</section>
+</main>
+<footer class="footer">
+    <div class="container">
+      <div class="brand-text">Elysian Logic</div>
+      <p class="copyright">© 2024 Elysian Logic. All rights reserved. Strategic Consulting tailored for exponential scaling.</p>
+      <ul class="footer-links">
+        <li><a href="./privacy.html">Privacy Policy</a></li>
+        <li><a href="./tos.html">Terms of Service</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div id="cookieConsent" style="display: none;">
+    <p>This website uses cookies to ensure you get the best experience on our website. By using our site, you agree to our use of cookies.</p>
+    <button id="acceptCookies">Accept</button>
+  </div>
+
+  <script>
+    // Mobile navigation toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      const ctaButton = document.querySelector('.header-nav .cta-button');
+
+      navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        ctaButton.classList.toggle('active'); // Toggle CTA button for mobile
+      });
+
+      // Close mobile nav when a link is clicked
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (navLinks.classList.contains('active')) {
+            navLinks.classList.remove('active');
+            ctaButton.classList.remove('active');
+          }
+        });
+      });
+
+      // Cookie Consent Logic
+      const cookieConsent = document.getElementById('cookieConsent');
+      const acceptCookiesButton = document.getElementById('acceptCookies');
+      const cookieName = 'consent_Elysian Logic_cookies'; // Unique cookie name
+
+      function getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+      }
+
+      function setCookie(name, value, days) {
+        const d = new Date();
+        d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+        const expires = `expires=${d.toUTCString()}`;
+        document.cookie = `${name}=${value};${expires};path=/;SameSite=Lax`;
+      }
+
+      const userConsent = getCookie(cookieName);
+
+      if (!userConsent) {
+        cookieConsent.style.display = 'flex';
+      }
+
+      acceptCookiesButton.addEventListener('click', () => {
+        setCookie(cookieName, 'true', 365); // Consent for 1 year
+        cookieConsent.style.display = 'none';
+      });
+
+      // Simple scroll-based animation for content-split image
+      const splitImage = document.querySelector('.content-split .media-content img');
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.2 // Trigger when 20% of the image is in view
+      };
+
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'scale(1)';
+            entry.target.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      if (splitImage) {
+        splitImage.style.opacity = '0';
+        splitImage.style.transform = 'scale(0.95)';
+        imageObserver.observe(splitImage);
+      }
+    });
+
+  </script>
+</body>
+</html>
